@@ -1,7 +1,13 @@
+using MvcCoreSession.Helpers;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+builder.Services.AddSingleton<HelperSessionContextAccesor>();
+
 //Memoria distribuida para que session funcione
 builder.Services.AddDistributedMemoryCache();
 //Creamos un servicio de session

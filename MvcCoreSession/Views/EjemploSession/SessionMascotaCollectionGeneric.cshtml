@@ -1,0 +1,51 @@
+﻿@model IEnumerable<MvcCoreSession.Models.Mascota>
+
+@{
+    ViewData["Title"] = "SessionMascotaCollectionBytes";
+}
+
+<h1>Session MascotaS Collection Geneneric</h1>
+
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaCollectionGeneric" asp-route-accion="almacenar">Almacenar</a>
+</p>
+<p>
+    <a asp-controller="EjemploSession" asp-action="SessionMascotaCollectionGeneric" asp-route-accion="mostrar">Mostrar</a>
+</p>
+
+<h3 style="color:red">@ViewData["MENSAJE"]</h3>
+
+@if (Model != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Raza)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Edad)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Raza)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Edad)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

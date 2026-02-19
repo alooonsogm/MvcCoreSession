@@ -1,5 +1,7 @@
-﻿@{
-    Mascota mascota = (Mascota)ViewData["MASCOTA"];
+﻿@using MvcCoreSession.Helpers
+@model List<Mascota>
+@{
+    Mascota mascota = Context.Session.GetObject<Mascota>("MASCOTAGENERIC");
 }
 
 <h1>Ejemplo Sessions</h1>
@@ -10,9 +12,45 @@
 <h2 style="color:red">
     Hora Session: @Context.Session.GetString("hora")
 </h2>
+
 @if (mascota != null)
 {
     <h1>Nombre: @mascota.Nombre, Raza: @mascota.Raza, Edad: @mascota.Edad</h1>
+}
+
+@if (Model != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Raza
+                </th>
+                <th>
+                    Edad
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Mascota masco in Model)
+            {
+                <tr>
+                    <td>
+                        @masco.Nombre
+                    </td>
+                    <td>
+                        @masco.Raza
+                    </td>
+                    <td>
+                        @masco.Edad
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
 }
 
 <ul class="list-group">
@@ -24,5 +62,14 @@
     </li>
     <li class="list-group-item">
         <a asp-controller="EjemploSession" asp-action="SessionMascotaCollectionBytes">Session List Mascotas Bytes</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaJson">Session Mascota JSON</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaGeneric">Session Mascota Generic</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="EjemploSession" asp-action="SessionMascotaCollectionGeneric">Session List Mascotas Generic</a>
     </li>
 </ul>

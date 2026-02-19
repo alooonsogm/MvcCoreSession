@@ -26,6 +26,17 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="Index">Session</a>
                         </li>
+                        <span>
+                            @{
+                                int num = 0;
+                                List<Mascota> mascotas = Context.Session.GetObject<List<Mascota>>("MASCOTASGENERIC");
+                                if(mascotas != null)
+                                {
+                                    num = mascotas.Count;
+                                }
+                            }
+                            Mascotas almacenadas: @num
+                        </span>
                     </ul>
                 </div>
             </div>
